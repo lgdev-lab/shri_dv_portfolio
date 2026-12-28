@@ -103,6 +103,45 @@ class driver;
   endtask
   
 endclass
+
+class monitor;
+  virtual syncff_if dut_if;
+  fifo_txn dut_tr;
+  mailbox #(fifo_txn) send2sb;
+  bit rst_tmp;
+  
+  function new();
+    send2sb=new();
+  endfunction
+
+  task run();
+    $display("Monitor starting at %0t", $time);
+
+    forever begin
+    @(posedge dut_if.clk);
+    $display("Monitor is reading the DUT interface signals . . .");
+    rst_tmp			= dut_if.reset_n;
+    if(dut_if.reset_n) begin
+    dut_tr			= new();
+    dut_tr.wr_en	= dut_if.wr_en;
+    dut_tr.rd_en	= dut_if.rd_en;
+    dut_tr.wr_data	= dut_if.wr_data;
+    dut_tr.full		= dut_if.full;
+    dut_tr.empty	= dut_if.empty;
+   end
+      dut_tr.print("Monitor 1 ...");   
+   @(negedge dut_if.clk); 
+   if(rst_tmp) begin
+     if(dut_tr.rd_en && !dut_tr.empty) begin
+        dut_tr.rd_data	= dut_if.rd_data;
+    end
+     dut_tr.print("Monitor 2 ...");   
+     send2sb.put(dut_tr);
+    end
+   end
+       
+  endtask
+endclass
    
 module top_tb;
   reg clk=1'b0;
@@ -120,26 +159,30 @@ module top_tb;
   
   driver d0;
   generator g0;
+  monitor m0;
   
   initial begin
     $dumpfile("dump.vcd"); $dumpvars(0, top_tb);
   d0=new();
   g0=new();
+    m0=new();
 
   d0.rcvGen=g0.send2drv;
   d0.drv_done=g0.drv_done;
   d0.drv_DUT_if = _if;
+  m0.dut_if = _if;
    _if.reset_n <= 1'b0;
    #6 _if.reset_n <= 1'b1;
   fork
     g0.run();
     d0.run();
-  join
+    m0.run();
+  join_any
   #30;
 $finish;    
   end
   
   always@(posedge _if.clk) begin
-    $display("Time=%t,wr_data=%0h, wr_en=%b, rd_data=%h", $time, _if.wr_data,_if.wr_en,_if.rd_data);
+    $display("Top_tb: Time=%t,wr_data=%0h, wr_en=%b, rd_data=%h", $time, _if.wr_data,_if.wr_en,_if.rd_data);
   end
 endmodule
