@@ -1,17 +1,21 @@
 # Sync FIFO testbench notes
 
 ## Status
-Smoke test passing: one write, one read, one idle cycle.
+Smoke test passing: one write, one read, then idle.
 Write and read confirmed by manual inspection.
-No monitor or scoreboard yet.
+Monitor added; its captures were checked by hand in the log.
+No scoreboard yet.
 Tool: Verilator 5.044 on EDA Playground (--binary --trace-vcd).
 
 ## Components
-- fifo_txn: one cycle of stimulus, with fields reserved for
-  responses, and a print method.
+- fifo_txn: one cycle of requests and responses, with a print
+  method.
 - syncff_if: groups the DUT signals.
 - generator: creates three directed items: write FF, read, idle.
 - driver: applies one item per falling edge.
+- monitor: samples requests and flags at posedge, collects
+  rd_data at negedge for accepted reads, sends one transaction
+  per cycle through a typed mailbox.
 - top_tb: clock, DUT, reset, handle wiring, clock-edge display.
 
 The generator and driver share a typed mailbox and an event
@@ -26,7 +30,7 @@ that the driver triggers after the last item.
 | 15 | Write accepted |
 | 20 | Read driven |
 | 25 | Read accepted |
-| 30 | Idle driven, done event |
+| 30 | Idle driven, done event, read data captured |
 | 60 | Finish |
 
 ## Observed
@@ -34,6 +38,8 @@ that the driver triggers after the last item.
 - Waveform: wptr moved to 1 and fifo_mem[0] = FF at 15 ns.
 - Waveform: rd_data = FF after the read at 25 ns, still held
   at 35 ns.
+- Monitor: write of FF captured at 15 ns.
+- Monitor: read accepted at 25 ns, rd_data = FF at 30 ns.
 
 ## Commented-out code
 The interface holds driver and monitor clocking blocks and
@@ -55,15 +61,25 @@ issue 5044).
   driver drives it: wr_data stays FF after the first item.
 - Nonblocking assignments in initial blocks raise INITIALDLY
   warnings in Verilator.
+- Requests are decided at posedge; registered read data is
+  only visible afterwards.
+- One cycle needs one transaction object; a second new()
+  splits requests from data.
 
 ## Known limitations
 - Driver handles exactly three items.
-- Transaction flags are 2-state and not yet sampled from the DUT.
+- Transaction flags are sampled but still 2-state.
+- Nothing reads the monitor's mailbox yet.
 
 ## Next steps
 1. Driver loop and a clean end-of-test.
-2. Monitor and scoreboard with a reference queue.
+2. Scoreboard with a reference queue.
 3. Fill, overflow, underflow, simultaneous and wraparound tests.
 4. Randomization and constraints.
 5. Clocking blocks and modports.
 6. Assertions and functional coverage.
+
+## Results
+![Smoke test waveform](results/waveform.png)
+
+[Simulation log](results/sim_log.txt)
