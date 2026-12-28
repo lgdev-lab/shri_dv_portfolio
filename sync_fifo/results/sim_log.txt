@@ -1,36 +1,53 @@
-[2026-12-28 05:30:19 UTC] verilator --prefix Vsim --binary --build-jobs 0 '--build' '--trace-vcd' '--quiet-build' '-Wno-fatal' '--timescale' '1ns/1ns' design.sv testbench.sv  && obj_dir/Vsim  
-%Warning-INITIALDLY: testbench.sv:132:16: Non-blocking assignment '<=' in initial/final block
+[2026-12-28 20:23:48 UTC] verilator --prefix Vsim --binary --build-jobs 0 '--build' '--trace-vcd' '--quiet-build' '-Wno-fatal' '--timescale' '1ns/1ns' design.sv testbench.sv  && obj_dir/Vsim  
+%Warning-INITIALDLY: testbench.sv:174:16: Non-blocking assignment '<=' in initial/final block
                                         : ... This will be executed as a blocking assignment '='!
-  132 |    _if.reset_n <= 1'b0;
+  174 |    _if.reset_n <= 1'b0;
       |                ^~
                      ... For warning description see https://verilator.org/warn/INITIALDLY?v=5.044
                      ... Use "/* verilator lint_off INITIALDLY */" and lint_on around source to disable this message.
-%Warning-INITIALDLY: testbench.sv:133:19: Non-blocking assignment '<=' in initial/final block
+%Warning-INITIALDLY: testbench.sv:175:19: Non-blocking assignment '<=' in initial/final block
                                         : ... This will be executed as a blocking assignment '='!
-  133 |    #6 _if.reset_n <= 1'b1;
+  175 |    #6 _if.reset_n <= 1'b1;
       |                   ^~
 - V e r i l a t i o n   R e p o r t: Verilator 5.044 2026-01-01 rev v5.044
-- Verilator: Built from 0.046 MB sources in 12 modules, into 0.135 MB in 34 C++ files needing 0.001 MB
-- Verilator: Walltime 7.289 s (elab=0.003, cvt=0.016, bld=7.254); cpu 0.036 s on 8 threads; alloced 31.297 MB
-Time=                   5,wr_data=0, wr_en=0, rd_data=00
+- Verilator: Built from 0.047 MB sources in 13 modules, into 0.150 MB in 37 C++ files needing 0.001 MB
+- Verilator: Walltime 7.567 s (elab=0.003, cvt=0.016, bld=7.532); cpu 0.036 s on 8 threads; alloced 31.293 MB
+Top_tb: Time=                   5,wr_data=0, wr_en=0, rd_data=00
 [Generator], Time =                   6, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
 [Generator], Time =                   6, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
 [Generator], Time =                   6, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 0
 Driver starting at 6
+Monitor starting at 6
 Driver gets item
 [Driver], Time =                  10, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
-Time=                  15,wr_data=ff, wr_en=1, rd_data=00
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  15, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 1, rd_en = 0
+Top_tb: Time=                  15,wr_data=ff, wr_en=1, rd_data=00
 [Driver], Time =                  20, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
-Time=                  25,wr_data=ff, wr_en=0, rd_data=00
+[Monitor 2 ...], Time =                  20, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  25, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                  25,wr_data=ff, wr_en=0, rd_data=00
 [Driver], Time =                  30, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 0
+[Monitor 2 ...], Time =                  30, wr_data = ff, rd_data = ff, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
 Generator done!
-Time=                  35,wr_data=ff, wr_en=0, rd_data=ff
-Time=                  45,wr_data=ff, wr_en=0, rd_data=ff
-Time=                  55,wr_data=ff, wr_en=0, rd_data=ff
-- testbench.sv:139: Verilog $finish
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  35, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+Top_tb: Time=                  35,wr_data=ff, wr_en=0, rd_data=ff
+[Monitor 2 ...], Time =                  40, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  45, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+Top_tb: Time=                  45,wr_data=ff, wr_en=0, rd_data=ff
+[Monitor 2 ...], Time =                  50, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  55, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+Top_tb: Time=                  55,wr_data=ff, wr_en=0, rd_data=ff
+- testbench.sv:182: Verilog $finish
+[Monitor 2 ...], Time =                  60, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.044 2026-01-01
-- Verilator: $finish at 60ns; walltime 0.000 s; speed 166.751 us/s
+- Verilator: $finish at 60ns; walltime 0.000 s; speed 127.265 us/s
 - Verilator: cpu 0.000 s on 1 threads; alloced 7 MB
 Finding VCD file...
 ./dump.vcd
-[2026-12-28 05:30:27 UTC] Opening EPWave...
+[2026-12-28 20:23:56 UTC] Opening EPWave...
+Done
