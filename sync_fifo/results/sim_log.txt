@@ -1,53 +1,280 @@
-[2026-12-28 20:23:48 UTC] verilator --prefix Vsim --binary --build-jobs 0 '--build' '--trace-vcd' '--quiet-build' '-Wno-fatal' '--timescale' '1ns/1ns' design.sv testbench.sv  && obj_dir/Vsim  
-%Warning-INITIALDLY: testbench.sv:174:16: Non-blocking assignment '<=' in initial/final block
+og Share
+[2026-12-29 20:23:42 UTC] verilator --prefix Vsim --binary --build-jobs 0 '--build' '--trace-vcd' '--quiet-build' '-Wno-fatal' '--timescale' '1ns/1ns' design.sv testbench.sv  && obj_dir/Vsim  
+%Warning-WIDTHTRUNC: testbench.sv:110:7: Logical operator IF expects 1 bit on the If, but If's METHODCALL 'randomize' generates 32 bits.
+                                       : ... note: In instance 'top_tb.DUT'
+  110 |       if(tr.randomize()) begin
+      |       ^~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.044
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-INITIALDLY: testbench.sv:230:16: Non-blocking assignment '<=' in initial/final block
                                         : ... This will be executed as a blocking assignment '='!
-  174 |    _if.reset_n <= 1'b0;
+  230 |    _if.reset_n <= 1'b0;
       |                ^~
                      ... For warning description see https://verilator.org/warn/INITIALDLY?v=5.044
                      ... Use "/* verilator lint_off INITIALDLY */" and lint_on around source to disable this message.
-%Warning-INITIALDLY: testbench.sv:175:19: Non-blocking assignment '<=' in initial/final block
+%Warning-INITIALDLY: testbench.sv:231:19: Non-blocking assignment '<=' in initial/final block
                                         : ... This will be executed as a blocking assignment '='!
-  175 |    #6 _if.reset_n <= 1'b1;
+  231 |    #6 _if.reset_n <= 1'b1;
       |                   ^~
 - V e r i l a t i o n   R e p o r t: Verilator 5.044 2026-01-01 rev v5.044
-- Verilator: Built from 0.047 MB sources in 13 modules, into 0.150 MB in 37 C++ files needing 0.001 MB
-- Verilator: Walltime 7.567 s (elab=0.003, cvt=0.016, bld=7.532); cpu 0.036 s on 8 threads; alloced 31.293 MB
+- Verilator: Built from 0.049 MB sources in 13 modules, into 0.154 MB in 37 C++ files needing 0.001 MB
+- Verilator: Walltime 7.172 s (elab=0.004, cvt=0.019, bld=7.133); cpu 0.040 s on 8 threads; alloced 31.293 MB
 Top_tb: Time=                   5,wr_data=0, wr_en=0, rd_data=00
-[Generator], Time =                   6, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
-[Generator], Time =                   6, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
-[Generator], Time =                   6, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 0
+[Generator transaction randomized successfully], Time =                   6, wr_data = c4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
 Driver starting at 6
 Monitor starting at 6
 Driver gets item
-[Driver], Time =                  10, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Driver], Time =                  10, wr_data = c4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                  10, wr_data = 9c, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
 Monitor is reading the DUT interface signals . . .
-[Monitor 1 ...], Time =                  15, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 1, rd_en = 0
-Top_tb: Time=                  15,wr_data=ff, wr_en=1, rd_data=00
-[Driver], Time =                  20, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
-[Monitor 2 ...], Time =                  20, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 1, rd_en = 0
+[Monitor 1 ...], Time =                  15, wr_data = c4, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 1, rd_en = 0
+Top_tb: Time=                  15,wr_data=c4, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                  20, wr_data = 9c, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                  20, wr_data = c4, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                  20, wr_data = e4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
 Monitor is reading the DUT interface signals . . .
-[Monitor 1 ...], Time =                  25, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
-Top_tb: Time=                  25,wr_data=ff, wr_en=0, rd_data=00
-[Driver], Time =                  30, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 0
-[Monitor 2 ...], Time =                  30, wr_data = ff, rd_data = ff, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 1 ...], Time =                  25, wr_data = 9c, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                  25,wr_data=9c, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                  30, wr_data = e4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                  30, wr_data = 9c, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                  30, wr_data = bc, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  35, wr_data = e4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                  35,wr_data=e4, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                  40, wr_data = bc, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                  40, wr_data = e4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                  40, wr_data = e4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  45, wr_data = bc, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                  45,wr_data=bc, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                  50, wr_data = e4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                  50, wr_data = bc, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                  50, wr_data = 53, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  55, wr_data = e4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                  55,wr_data=e4, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                  60, wr_data = 53, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                  60, wr_data = e4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                  60, wr_data = e1, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  65, wr_data = 53, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                  65,wr_data=53, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                  70, wr_data = e1, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                  70, wr_data = 53, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                  70, wr_data = 82, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  75, wr_data = e1, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                  75,wr_data=e1, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                  80, wr_data = 82, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                  80, wr_data = e1, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                  80, wr_data = 35, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  85, wr_data = 82, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                  85,wr_data=82, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                  90, wr_data = 35, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                  90, wr_data = 82, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                  90, wr_data = 56, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                  95, wr_data = 35, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                  95,wr_data=35, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                 100, wr_data = 56, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                 100, wr_data = 35, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                 100, wr_data = f4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 105, wr_data = 56, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                 105,wr_data=56, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                 110, wr_data = f4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                 110, wr_data = 56, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                 110, wr_data = 58, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 115, wr_data = f4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                 115,wr_data=f4, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                 120, wr_data = 58, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                 120, wr_data = f4, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                 120, wr_data = 5c, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 125, wr_data = 58, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                 125,wr_data=58, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                 130, wr_data = 5c, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                 130, wr_data = 58, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                 130, wr_data = 9e, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 135, wr_data = 5c, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                 135,wr_data=5c, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                 140, wr_data = 9e, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                 140, wr_data = 5c, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                 140, wr_data = ee, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 145, wr_data = 9e, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                 145,wr_data=9e, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                 150, wr_data = ee, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                 150, wr_data = 9e, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                 150, wr_data = 76, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 155, wr_data = ee, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                 155,wr_data=ee, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                 160, wr_data = 76, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                 160, wr_data = ee, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator transaction randomized successfully], Time =                 160, wr_data = c0, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 165, wr_data = 76, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                 165,wr_data=76, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                 170, wr_data = c0, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Monitor 2 ...], Time =                 170, wr_data = 76, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator READ], Time =                 170, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 175, wr_data = c0, rd_data = 00, is full? = 1, is empty? = 0, wr_en = 1, rd_en = 0
+Top_tb: Time=                 175,wr_data=c0, wr_en=1, rd_data=00
+Driver gets item
+[Driver], Time =                 180, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 180, wr_data = c0, rd_data = 00, is full? = 1, is empty? = 0, wr_en = 1, rd_en = 0
+[Generator READ], Time =                 180, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 185, wr_data = 00, rd_data = 00, is full? = 1, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 185,wr_data=0, wr_en=0, rd_data=00
+Driver gets item
+[Driver], Time =                 190, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 190, wr_data = 00, rd_data = c4, is full? = 1, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 190, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 195, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 195,wr_data=0, wr_en=0, rd_data=c4
+Driver gets item
+[Driver], Time =                 200, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 200, wr_data = 00, rd_data = 9c, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 200, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 205, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 205,wr_data=0, wr_en=0, rd_data=9c
+Driver gets item
+[Driver], Time =                 210, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 210, wr_data = 00, rd_data = e4, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 210, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 215, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 215,wr_data=0, wr_en=0, rd_data=e4
+Driver gets item
+[Driver], Time =                 220, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 220, wr_data = 00, rd_data = bc, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 220, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 225, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 225,wr_data=0, wr_en=0, rd_data=bc
+Driver gets item
+[Driver], Time =                 230, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 230, wr_data = 00, rd_data = e4, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 230, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 235, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 235,wr_data=0, wr_en=0, rd_data=e4
+Driver gets item
+[Driver], Time =                 240, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 240, wr_data = 00, rd_data = 53, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 240, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 245, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 245,wr_data=0, wr_en=0, rd_data=53
+Driver gets item
+[Driver], Time =                 250, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 250, wr_data = 00, rd_data = e1, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 250, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 255, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 255,wr_data=0, wr_en=0, rd_data=e1
+Driver gets item
+[Driver], Time =                 260, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 260, wr_data = 00, rd_data = 82, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 260, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 265, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 265,wr_data=0, wr_en=0, rd_data=82
+Driver gets item
+[Driver], Time =                 270, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 270, wr_data = 00, rd_data = 35, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 270, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 275, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 275,wr_data=0, wr_en=0, rd_data=35
+Driver gets item
+[Driver], Time =                 280, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 280, wr_data = 00, rd_data = 56, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 280, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 285, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 285,wr_data=0, wr_en=0, rd_data=56
+Driver gets item
+[Driver], Time =                 290, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 290, wr_data = 00, rd_data = f4, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 290, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 295, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 295,wr_data=0, wr_en=0, rd_data=f4
+Driver gets item
+[Driver], Time =                 300, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 300, wr_data = 00, rd_data = 58, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 300, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 305, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 305,wr_data=0, wr_en=0, rd_data=58
+Driver gets item
+[Driver], Time =                 310, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 310, wr_data = 00, rd_data = 5c, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 310, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 315, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 315,wr_data=0, wr_en=0, rd_data=5c
+Driver gets item
+[Driver], Time =                 320, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 320, wr_data = 00, rd_data = 9e, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator READ], Time =                 320, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 325, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 325,wr_data=0, wr_en=0, rd_data=9e
+Driver gets item
+[Driver], Time =                 330, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Monitor 2 ...], Time =                 330, wr_data = 00, rd_data = ee, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+[Generator last item], Time =                 330, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 0
+Monitor is reading the DUT interface signals . . .
+[Monitor 1 ...], Time =                 335, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
+Top_tb: Time=                 335,wr_data=0, wr_en=0, rd_data=ee
+Driver gets item
+[Driver], Time =                 340, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 0
+[Monitor 2 ...], Time =                 340, wr_data = 00, rd_data = 76, is full? = 0, is empty? = 0, wr_en = 0, rd_en = 1
 Generator done!
 Monitor is reading the DUT interface signals . . .
-[Monitor 1 ...], Time =                  35, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
-Top_tb: Time=                  35,wr_data=ff, wr_en=0, rd_data=ff
-[Monitor 2 ...], Time =                  40, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+[Monitor 1 ...], Time =                 345, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+Top_tb: Time=                 345,wr_data=0, wr_en=0, rd_data=76
+Driver gets item
+[Monitor 2 ...], Time =                 350, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
 Monitor is reading the DUT interface signals . . .
-[Monitor 1 ...], Time =                  45, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
-Top_tb: Time=                  45,wr_data=ff, wr_en=0, rd_data=ff
-[Monitor 2 ...], Time =                  50, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+[Monitor 1 ...], Time =                 355, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+Top_tb: Time=                 355,wr_data=0, wr_en=0, rd_data=76
+[Monitor 2 ...], Time =                 360, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
 Monitor is reading the DUT interface signals . . .
-[Monitor 1 ...], Time =                  55, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
-Top_tb: Time=                  55,wr_data=ff, wr_en=0, rd_data=ff
-- testbench.sv:182: Verilog $finish
-[Monitor 2 ...], Time =                  60, wr_data = ff, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+[Monitor 1 ...], Time =                 365, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
+Top_tb: Time=                 365,wr_data=0, wr_en=0, rd_data=76
+- testbench.sv:238: Verilog $finish
+[Monitor 2 ...], Time =                 370, wr_data = 00, rd_data = 00, is full? = 0, is empty? = 1, wr_en = 0, rd_en = 0
 - S i m u l a t i o n   R e p o r t: Verilator 5.044 2026-01-01
-- Verilator: $finish at 60ns; walltime 0.000 s; speed 127.265 us/s
-- Verilator: cpu 0.000 s on 1 threads; alloced 7 MB
+- Verilator: $finish at 370ns; walltime 0.001 s; speed 391.934 us/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 7 MB
 Finding VCD file...
 ./dump.vcd
-[2026-12-28 20:23:56 UTC] Opening EPWave...
+[2026-12-29 20:23:50 UTC] Opening EPWave...
 Done
