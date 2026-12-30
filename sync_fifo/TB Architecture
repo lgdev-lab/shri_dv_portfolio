@@ -1,0 +1,51 @@
+TRANSACTOR (Packet) class
+1. Transaction is a packet class that groups all the DUT signals and is parameterized to keep the DUT configurable. 
+2. Generator fills the DUT inputs—wr_en, rd_en and wr_data—while monitor samples the DUT outputs—rd_data, full and empty. 
+3. Request and response are isolated using this class so that the same class can be reused by driver and monitor, with specific fields directed and randomized based on the nature of test planned. 
+4. Transaction is agnostic to timing, and rd_data, full and empty should not be randomized. 
+Adapt to UVM :: In UVM, it becomes a sequence item, with copy/compare support as an improvement.
+
+GENERATOR
+1. Generator generates stimulus. For non-randomized fields, it assigns directed values; this also decides course of test, such as degree of directedness. 
+2. Generator sends packet in mailbox to driver and uses events to communicate with driver. 
+3. Generator controls scenario order, while driver controls pin timing. 
+4. Hard-coding can be reduced by randomizing as much as possible, with specific stimulus sets for overflow and underflow tests and randomized stimulus for rest. 
+5. For burst transactions, generator creates stimulus with write enabled continuously for normal, full and overflow conditions; same can be done from read perspective for normal, empty and underflow, and finally interleaved. 
+6. Event communicating driver completion is using event handling. 
+
+Adapt to UVM :: In UVM, generator scenario becomes sequence, while mailbox/event handshake becomes sequencer plus driver item_done.
+
+DRIVER
+1. Driver drives stimulus to DUT via interface. 
+2. It receives packet from generator through mailbox and sends its values to DUT pins. 
+3. Driver controls pin timing, for example driving at negedge if DUT samples at posedge; 
+4. interface timing should come from specification, while implementation probing is for debug/coverage, not deciding expected behaviour. 
+5. Packet checking should not be in driver; it simply hands pin values to DUT, just “drive” DUT. 
+6. Timing can be centrally controlled in clocking block instead of hard-coding in driver, with modport and idle/backpressure control as improvements. 
+
+Adapt to UVM :: UVM driver receives sequence items from sequencer through seq_item_port, drives pins through virtual interface, then calls item_done. Build/connect phases handle creation and interface configuration
+
+MONITOR
+1. Monitor monitors DUT pins, outputs and flags. 
+2. It receives DUT signals, samples them into transaction packet, and sends packet to scoreboard via the mailbox (analysis port). 
+3. Timing onus is sampling at correct clock edge, including read-data latency; clocking block can keep timing clean. 
+4. Monitor must not drive signals or perform checking. 
+5. Improvements are reset-safe sampling and functional coverage. 
+
+Adapt to UVM :: In UVM, monitor broadcasts observed transactions through analysis port.
+
+SCOREBOARD
+1. Scoreboard checks at packet/transaction level. 
+2. It receives sampled packets from monitor and does not bother with timing; whatever has been sampled is assumed correct. 
+3. It pushes expected data only for accepted writes and pops/compares only for accepted reads, avoiding rejected overflow/underflow operations entering reference queue. 
+4. Improvements are pass/fail counters, expected-versus-actual reporting, and end-of-test leftover-queue check. 
+
+Adapt to UVM :: In UVM, scoreboard receives monitor packets through analysis import.
+
+TOP TB
+1. Interface connects DUT, driver and monitor signals; mailboxes connect components. 
+2. Assertions in interface state cycle-by-cycle protocol rules for reset, full/empty, overflow and underflow behaviour. 
+3. Timing must be wired correctly through interface, with clocking block/modport as improvement to centralize drive/sample edges. 
+4. Mistake to avoid is vacuous assertion whose antecedent never triggers; cover statements prove scenarios happened. 
+
+Adapt to UVM :: In UVM, components access interface through virtual interface, while assertions/coverage remain bound to interface.
