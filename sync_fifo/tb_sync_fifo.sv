@@ -1,5 +1,10 @@
 // Code your testbench here
 // or browse Examples
+/*
+###################################################################################
+################################### TRANSACTION ###################################
+###################################################################################
+*/
 class fifo_txn#(parameter WIDTH=8); 
   rand bit [WIDTH-1:0] wr_data;
   bit wr_en, rd_en;
@@ -11,7 +16,11 @@ class fifo_txn#(parameter WIDTH=8);
              label, $time, 	  wr_data, 		rd_data, 		 full, 			empty, 		 wr_en, 	 rd_en);
   endfunction
 endclass
-
+/*
+#################################################################################
+################################### INTERFACE ###################################
+#################################################################################
+*/
 interface syncff_if #(parameter WIDTH=8, parameter DEPTH=16)(input logic clk);
   logic [WIDTH-1:0] wr_data, rd_data;
   logic full, empty;
@@ -90,7 +99,11 @@ interface syncff_if #(parameter WIDTH=8, parameter DEPTH=16)(input logic clk);
   modport MON(clocking mon_cb, input reset_n);
    */ 
 endinterface
-
+/*
+#################################################################################
+################################### GENERATOR ###################################        
+#################################################################################
+*/        
 class generator; 
   mailbox #(fifo_txn) send2drv;
   event drv_done;
@@ -135,7 +148,11 @@ class generator;
     $display("Generator done!");
   endtask
 endclass
-
+/*
+##############################################################################
+################################### DRIVER ###################################
+##############################################################################
+*/        
 class driver;
   mailbox #(fifo_txn) rcvGen;
   event drv_done;
@@ -159,7 +176,11 @@ class driver;
   endtask
   
 endclass
-
+/*
+###################################################################################
+################################### MONITOR #######################################
+###################################################################################
+*/        
 class monitor;
   virtual syncff_if dut_if;
   fifo_txn dut_tr;
@@ -198,7 +219,41 @@ class monitor;
        
   endtask
 endclass
-   
+/*
+##################################################################################        
+################################### SCOREBOARD ###################################
+##################################################################################        
+*/        
+class scoreboard#(parameter DEPTH=16, parameter WIDTH=8);
+  mailbox #(fifo_txn) getMon;
+  fifo_txn tr;
+  logic [WIDTH-1:0] exp_q[$], temp_data;
+
+  task run();
+    forever begin
+      // Get the mailbox transaction with values from the DUT
+      getMon.get(tr);
+      tr.print("Scoreboard: ");
+      if(!tr.full && tr.wr_en) begin
+      exp_q.push_back(tr.wr_data);
+      end
+      if(tr.rd_en && !tr.empty)begin
+        temp_data=exp_q.pop_front();
+        if(temp_data === tr.rd_data) begin
+        $display("PASS! rd_data = %h", tr.rd_data);
+      	end
+     	else begin
+        $display("FAIL! rd_data = %h", tr.rd_data);
+      	end
+      end
+    end 
+  endtask
+endclass
+/*
+##############################################################################        
+################################### TOP TB ###################################
+##############################################################################
+*/        
 module top_tb;
   reg clk=1'b0;
   
@@ -216,23 +271,27 @@ module top_tb;
   driver d0;
   generator g0;
   monitor m0;
+  scoreboard s0;
   
   initial begin
     $dumpfile("dump.vcd"); $dumpvars(0, top_tb);
   d0=new();
   g0=new();
   m0=new();
+  s0=new();
 
   d0.rcvGen=g0.send2drv;
   d0.drv_done=g0.drv_done;
   d0.drv_DUT_if = _if;
   m0.dut_if = _if;
+    s0.getMon = m0.send2sb;
    _if.reset_n <= 1'b0;
    #6 _if.reset_n <= 1'b1;
   fork
     g0.run();
     d0.run();
     m0.run();
+    s0.run();
   join_any
   #30;
 $finish;    
